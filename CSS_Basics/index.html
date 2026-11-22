@@ -1,66 +1,65 @@
 <!--
   Author : Ashish Srivastava
   Date   : 22/11/2026
-  Module : DOM Manipulation Basics
-  Logic  : Demonstrates getElementById, textContent updates, inline style toggling,
-           classList.toggle, and dynamic node creation via createElement/appendChild.
+  Module : DOM Event Listeners & Event Delegation
+  Logic  : Demonstrates click events, real-time input mirroring, and
+           delegated click/mouseover/mouseout handling on a list container.
 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JavaScript DOM Manipulation</title>
-  <style>
-    .highlight-title {
-      color: #15803d;
-      font-size: 32px;
-    }
-    #contentBox {
-      border: 1px solid #334155;
-      padding: 12px;
-      margin-top: 18px;
-      border-radius: 6px;
-    }
-  </style>
+  <title>DOM Events and Delegation</title>
 </head>
 <body>
-  <h1 id="pageHeading">Hello DOM World</h1>
+  <h1>DOM Events Practice</h1>
 
-  <button type="button" onclick="updateHeadingText()">Update Text</button>
-  <button type="button" onclick="applyHighlightBackground()">Highlight Background</button>
-  <button type="button" onclick="toggleHeadingClass()">Toggle Class</button>
-  <button type="button" onclick="triggerGreeting()">Show Greeting</button>
+  <button id="actionBtn" type="button">Click Me</button>
+  <br /><br />
 
-  <div id="contentBox">
-    <h2>Dynamic Container</h2>
-  </div>
+  <input id="learnerInput" type="text" placeholder="Type your name..." />
+  <p id="liveOutput"></p>
+
+  <ul id="techList">
+    <li>Java</li>
+    <li>JavaScript</li>
+    <li>Python</li>
+  </ul>
 
   <script>
-    const headingNode = document.getElementById('pageHeading');
-    const boxNode = document.getElementById('contentBox');
+    // Button click listener
+    document.getElementById('actionBtn').addEventListener('click', () => {
+      alert('Action button clicked!');
+    });
 
-    function updateHeadingText() {
-      headingNode.textContent = 'Welcome, Ashish Srivastava!';
-    }
+    // Live input listener reflecting text into the output paragraph
+    document.getElementById('learnerInput').addEventListener('input', (event) => {
+      document.getElementById('liveOutput').textContent = event.target.value;
+    });
 
-    function applyHighlightBackground() {
-      headingNode.style.backgroundColor = '#fef08a';
-    }
+    // Event delegation on parent <ul> to handle clicks and hover zoom for <li> items
+    const techList = document.getElementById('techList');
 
-    function toggleHeadingClass() {
-      headingNode.classList.toggle('highlight-title');
-    }
+    techList.addEventListener('click', (event) => {
+      if (event.target.matches('li')) {
+        console.log('Selected item:', event.target.textContent);
+      }
+    });
 
-    function triggerGreeting() {
-      alert('Hello from Ashish Srivastava!');
-    }
+    techList.addEventListener('mouseover', (event) => {
+      if (event.target.matches('li')) {
+        event.target.style.transition = 'transform 0.25s ease';
+        event.target.style.transform = 'scale(1.15)';
+      }
+    });
 
-    // Create and append a dynamic paragraph node on initial load
-    const infoParagraph = document.createElement('p');
-    infoParagraph.textContent = 'Dynamically appended via JavaScript DOM API.';
-    infoParagraph.style.color = '#1d4ed8';
-    boxNode.appendChild(infoParagraph);
+    techList.addEventListener('mouseout', (event) => {
+      if (event.target.matches('li')) {
+        event.target.style.transition = 'transform 0.25s ease';
+        event.target.style.transform = 'scale(1)';
+      }
+    });
   </script>
 </body>
 </html>
