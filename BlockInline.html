@@ -1,0 +1,76 @@
+<!--
+  Author : Ashish Srivastava
+  Date   : 22/11/2026
+  Module : Block vs Inline & Semantic HTML5
+  Logic  : Showcases semantic tags (header, nav, main, section, article, footer),
+           inline formatting elements, nested lists, and mailto/tel links.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semantic Layout and Block vs Inline</title>
+  <style>
+    body {
+      background-color: #edf5ef;
+      color: #14361d;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Ashish Srivastava - Portfolio Practice</h1>
+    <p>Practicing semantic HTML5 containers and inline text elements.</p>
+  </header>
+
+  <nav>
+    Home | About | <mark>Projects</mark> | Contact
+  </nav>
+
+  <main>
+    <section>
+      <h2>About Me</h2>
+      <img src="Image/photo.png" alt="Ashish avatar graphic" width="200" height="200" />
+      <p>Hi, I am Ashish Srivastava &mdash; <em>building full-stack web fundamentals!</em></p>
+    </section>
+
+    <section>
+      <h2>Sample Projects</h2>
+      <article>Hospital <b>Management System</b></article>
+      <article>Fundoo Notes <strong>Full-Stack Application</strong></article>
+    </section>
+
+    <section>
+      <h2>Technology Stack</h2>
+      <ol>
+        <li>Frontend
+          <ul>
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>JavaScript</li>
+          </ul>
+        </li>
+        <li>Backend
+          <ul>
+            <li>Java</li>
+            <li>Spring Boot</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <p>
+    <a href="mailto:isroasaws@gmail.com">Send Email</a> |
+    <a href="tel:+919876543210">Call Contact</a>
+  </p>
+
+  <footer>
+    Copyright &copy; 2026 Ashish Srivastava. <sub>All rights reserved.</sub>
+  </footer>
+</body>
+</html>

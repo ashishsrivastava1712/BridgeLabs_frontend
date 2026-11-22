@@ -1,0 +1,66 @@
+<!--
+  Author : Ashish Srivastava
+  Date   : 22/11/2026
+  Module : DOM Manipulation Basics
+  Logic  : Demonstrates getElementById, textContent updates, inline style toggling,
+           classList.toggle, and dynamic node creation via createElement/appendChild.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript DOM Manipulation</title>
+  <style>
+    .highlight-title {
+      color: #15803d;
+      font-size: 32px;
+    }
+    #contentBox {
+      border: 1px solid #334155;
+      padding: 12px;
+      margin-top: 18px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="pageHeading">Hello DOM World</h1>
+
+  <button type="button" onclick="updateHeadingText()">Update Text</button>
+  <button type="button" onclick="applyHighlightBackground()">Highlight Background</button>
+  <button type="button" onclick="toggleHeadingClass()">Toggle Class</button>
+  <button type="button" onclick="triggerGreeting()">Show Greeting</button>
+
+  <div id="contentBox">
+    <h2>Dynamic Container</h2>
+  </div>
+
+  <script>
+    const headingNode = document.getElementById('pageHeading');
+    const boxNode = document.getElementById('contentBox');
+
+    function updateHeadingText() {
+      headingNode.textContent = 'Welcome, Ashish Srivastava!';
+    }
+
+    function applyHighlightBackground() {
+      headingNode.style.backgroundColor = '#fef08a';
+    }
+
+    function toggleHeadingClass() {
+      headingNode.classList.toggle('highlight-title');
+    }
+
+    function triggerGreeting() {
+      alert('Hello from Ashish Srivastava!');
+    }
+
+    // Create and append a dynamic paragraph node on initial load
+    const infoParagraph = document.createElement('p');
+    infoParagraph.textContent = 'Dynamically appended via JavaScript DOM API.';
+    infoParagraph.style.color = '#1d4ed8';
+    boxNode.appendChild(infoParagraph);
+  </script>
+</body>
+</html>
