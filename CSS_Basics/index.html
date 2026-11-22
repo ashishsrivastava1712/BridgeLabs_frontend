@@ -1,65 +1,76 @@
 <!--
   Author : Ashish Srivastava
   Date   : 22/11/2026
-  Module : DOM Event Listeners & Event Delegation
-  Logic  : Demonstrates click events, real-time input mirroring, and
-           delegated click/mouseover/mouseout handling on a list container.
+  Module : Centered Flexbox Contact Form
+  Logic  : Uses CSS Flexbox centering and vertical column layout to style
+           an email, message, and course selection form.
 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DOM Events and Delegation</title>
+  <title>Flexbox Form Practice</title>
+  <style>
+    body {
+      background-color: #d7ebd9;
+      color: #0b3d17;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+      margin: 0;
+    }
+
+    #enrollmentForm {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 400px;
+      padding: 24px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      background-color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    #enrollmentForm input,
+    #enrollmentForm textarea,
+    #enrollmentForm select {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    #enrollmentForm button {
+      margin-top: 8px;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      background-color: #15803d;
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
-  <h1>DOM Events Practice</h1>
+  <form id="enrollmentForm">
+    <label for="email">Email Address:</label>
+    <input type="email" id="email" name="email" placeholder="name@example.com" required />
 
-  <button id="actionBtn" type="button">Click Me</button>
-  <br /><br />
+    <label for="message">Message:</label>
+    <textarea id="message" name="message" rows="4" placeholder="Write your inquiry..."></textarea>
 
-  <input id="learnerInput" type="text" placeholder="Type your name..." />
-  <p id="liveOutput"></p>
+    <label for="course">Preferred Track:</label>
+    <select id="course" name="course">
+      <option value="java">Java Full Stack</option>
+      <option value="python">Python Core &amp; OO</option>
+      <option value="react">React Frontend</option>
+    </select>
 
-  <ul id="techList">
-    <li>Java</li>
-    <li>JavaScript</li>
-    <li>Python</li>
-  </ul>
-
-  <script>
-    // Button click listener
-    document.getElementById('actionBtn').addEventListener('click', () => {
-      alert('Action button clicked!');
-    });
-
-    // Live input listener reflecting text into the output paragraph
-    document.getElementById('learnerInput').addEventListener('input', (event) => {
-      document.getElementById('liveOutput').textContent = event.target.value;
-    });
-
-    // Event delegation on parent <ul> to handle clicks and hover zoom for <li> items
-    const techList = document.getElementById('techList');
-
-    techList.addEventListener('click', (event) => {
-      if (event.target.matches('li')) {
-        console.log('Selected item:', event.target.textContent);
-      }
-    });
-
-    techList.addEventListener('mouseover', (event) => {
-      if (event.target.matches('li')) {
-        event.target.style.transition = 'transform 0.25s ease';
-        event.target.style.transform = 'scale(1.15)';
-      }
-    });
-
-    techList.addEventListener('mouseout', (event) => {
-      if (event.target.matches('li')) {
-        event.target.style.transition = 'transform 0.25s ease';
-        event.target.style.transform = 'scale(1)';
-      }
-    });
-  </script>
+    <button type="submit">Submit Inquiry</button>
+  </form>
 </body>
 </html>
