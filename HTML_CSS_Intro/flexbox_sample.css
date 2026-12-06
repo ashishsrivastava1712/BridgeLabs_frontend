@@ -1,0 +1,68 @@
+/*
+ * Author : Ashish Srivastava
+ * Date   : 06/12/2026
+ * Module : Sample Flexbox Holy-Grail Layout Styles (DOC01)
+ * Logic  : Configures header, footer, weighted main column, and ordered left/right sidebars.
+ */
+
+body {
+  padding: 2em;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  background-color: #f8fafc;
+}
+
+.headerContainer {
+  display: flex;
+  flex-flow: column wrap;
+  align-content: center;
+  background: tomato;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 12px;
+}
+
+.footerContainer {
+  display: flex;
+  flex-flow: column wrap;
+  align-content: center;
+  background: lightgreen;
+  font-weight: 700;
+  padding: 12px;
+}
+
+.mainContainer {
+  display: flex;
+  flex-flow: row wrap;
+  font-weight: 600;
+  text-align: center;
+}
+
+.mainContentItem {
+  text-align: left;
+  background: deepskyblue;
+  flex: 3 0px;
+  order: 2;
+}
+
+article {
+  padding: 12px;
+  margin: 12px;
+  background: aqua;
+  border-radius: 4px;
+}
+
+.sideBarLeftItem {
+  background: gold;
+  order: 1;
+}
+
+.sideBarRightItem {
+  background: hotpink;
+  order: 3;
+}
+
+.sideBarItem {
+  flex: 1 0 0;
+  padding: 12px;
+}

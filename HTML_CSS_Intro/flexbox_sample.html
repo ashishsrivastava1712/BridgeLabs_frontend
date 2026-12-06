@@ -1,0 +1,57 @@
+<!--
+  Author : Ashish Srivastava
+  Date   : 06/12/2026
+  Module : Sample Flexbox Layout (DOC01)
+  Logic  : Demonstrates a classic Flexbox Holy-Grail layout with header,
+           three stacked articles in the main region, left/right sidebars, and footer.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sample Flexbox Layout</title>
+  <link rel="stylesheet" href="flexbox_sample.css" />
+</head>
+<body>
+  <header class="headerContainer">
+    <h1>HEADER - Sample Flexbox Layout</h1>
+  </header>
+
+  <div class="mainContainer">
+    <section class="mainContentItem">
+      <article>
+        <h2>First Article - Responsive Containers</h2>
+        <p>
+          Flexbox simplifies one-dimensional layouts by distributing space along a primary
+          axis and aligning items cleanly across the cross axis without brittle float hacks.
+        </p>
+      </article>
+      <article>
+        <h2>Second Article - Visual Ordering</h2>
+        <p>
+          Using the CSS order property, the main content section remains first in semantic
+          HTML markup while visually sitting between the left and right sidebar panels.
+        </p>
+      </article>
+      <article>
+        <h2>Third Article - Flexible Proportions</h2>
+        <p>
+          Setting flex: 3 0px on the center column and flex: 1 0 0 on each sidebar allows
+          columns to scale proportionally across desktop and tablet viewports.
+        </p>
+      </article>
+    </section>
+
+    <aside class="sideBarItem sideBarLeftItem">
+      <p>Left Side Bar</p>
+    </aside>
+
+    <aside class="sideBarItem sideBarRightItem">
+      <p>Right Side Bar</p>
+    </aside>
+  </div>
+
+  <footer class="footerContainer">Footer - Flexbox Practice</footer>
+</body>
+</html>
