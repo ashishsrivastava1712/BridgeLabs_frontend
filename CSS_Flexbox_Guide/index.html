@@ -1,0 +1,140 @@
+<!--
+  Author : Ashish Srivastava
+  Date   : 06/12/2026
+  Module : Interactive CSS Flexbox Guide (DOC02)
+  Logic  : Provides interactive dropdowns/slider for container properties,
+           static item property demos, and responsive Flexbox layout patterns.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Flexbox Interactive Reference</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="guide-header">
+    <h1>CSS Flexbox Guide and Playground</h1>
+    <p>Interactive container controls, item properties, and practical layout patterns</p>
+  </header>
+
+  <main class="guide-shell">
+    <section class="section-card">
+      <h2>1. Container Properties Playground</h2>
+      <div class="control-grid">
+        <label>
+          flex-direction
+          <select id="flexDirection">
+            <option value="row" selected>row</option>
+            <option value="row-reverse">row-reverse</option>
+            <option value="column">column</option>
+            <option value="column-reverse">column-reverse</option>
+          </select>
+        </label>
+        <label>
+          flex-wrap
+          <select id="flexWrap">
+            <option value="nowrap">nowrap</option>
+            <option value="wrap" selected>wrap</option>
+            <option value="wrap-reverse">wrap-reverse</option>
+          </select>
+        </label>
+        <label>
+          justify-content
+          <select id="justifyContent">
+            <option value="flex-start" selected>flex-start</option>
+            <option value="flex-end">flex-end</option>
+            <option value="center">center</option>
+            <option value="space-between">space-between</option>
+            <option value="space-around">space-around</option>
+            <option value="space-evenly">space-evenly</option>
+          </select>
+        </label>
+        <label>
+          align-items
+          <select id="alignItems">
+            <option value="stretch" selected>stretch</option>
+            <option value="flex-start">flex-start</option>
+            <option value="flex-end">flex-end</option>
+            <option value="center">center</option>
+            <option value="baseline">baseline</option>
+          </select>
+        </label>
+        <label>
+          align-content
+          <select id="alignContent">
+            <option value="normal" selected>normal</option>
+            <option value="flex-start">flex-start</option>
+            <option value="flex-end">flex-end</option>
+            <option value="center">center</option>
+            <option value="space-between">space-between</option>
+            <option value="space-around">space-around</option>
+            <option value="stretch">stretch</option>
+          </select>
+        </label>
+        <label>
+          gap (px)
+          <input id="gapValue" type="range" min="0" max="32" value="12" />
+          <span id="gapDisplay">12px</span>
+        </label>
+      </div>
+
+      <div id="playgroundContainer" class="flex-canvas">
+        <div class="flex-tile">Box 1</div>
+        <div class="flex-tile tall-tile">Box 2</div>
+        <div class="flex-tile">Box 3</div>
+        <div class="flex-tile">Box 4</div>
+        <div class="flex-tile">Box 5</div>
+      </div>
+
+      <pre id="cssOutput" class="css-snippet"></pre>
+    </section>
+
+    <section class="section-card">
+      <h2>2. Flex Item Properties</h2>
+
+      <h3>order</h3>
+      <div class="sample-strip">
+        <div class="flex-tile" style="order: 3;">A (order: 3)</div>
+        <div class="flex-tile" style="order: 1;">B (order: 1)</div>
+        <div class="flex-tile" style="order: 2;">C (order: 2)</div>
+      </div>
+
+      <h3>flex-grow</h3>
+      <div class="sample-strip">
+        <div class="flex-tile" style="flex-grow: 1;">grow: 1</div>
+        <div class="flex-tile" style="flex-grow: 2;">grow: 2</div>
+        <div class="flex-tile" style="flex-grow: 1;">grow: 1</div>
+      </div>
+
+      <h3>align-self</h3>
+      <div class="sample-strip tall-strip">
+        <div class="flex-tile" style="align-self: flex-start;">flex-start</div>
+        <div class="flex-tile" style="align-self: center;">center</div>
+        <div class="flex-tile" style="align-self: flex-end;">flex-end</div>
+        <div class="flex-tile" style="align-self: stretch;">stretch</div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>3. Practical Layout Patterns</h2>
+
+      <h3>Responsive Navigation Strip</h3>
+      <nav class="nav-bar">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <h3>Two-Axis Centering (margin: auto)</h3>
+      <div class="center-stage">
+        <div class="center-badge">Centered</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="playground.js"></script>
+</body>
+</html>
